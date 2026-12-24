@@ -1,0 +1,49 @@
+{
+  "name": "google-search-console-email-report",
+  "version": "1.0.0",
+  "description": "Weekly Google Search Console email report for all your sites, with sharp-drop alerts. Self-hosted on Cloudflare Workers and D1.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "author": "Red Center Studio (https://redcenterstudio.com)",
+  "homepage": "https://github.com/Red-Center-Studio/google-search-console-email-report#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Red-Center-Studio/google-search-console-email-report.git"
+  },
+  "bugs": "https://github.com/Red-Center-Studio/google-search-console-email-report/issues",
+  "keywords": [
+    "google-search-console",
+    "search-console-api",
+    "gsc",
+    "seo",
+    "email-report",
+    "cloudflare-workers",
+    "cloudflare-d1"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "wrangler dev --test-scheduled",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && npm test",
+    "sample": "tsx scripts/sample-email.ts",
+    "db:migrate:local": "wrangler d1 migrations apply DB --local",
+    "db:migrate": "wrangler d1 migrations apply DB --remote",
+    "secrets": "wrangler secret bulk .dev.vars",
+    "deploy": "npm run check && npm run db:migrate && wrangler deploy"
+  },
+  "allowScripts": {
+    "esbuild": true,
+    "workerd": true
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261217.1",
+    "tsx": "^4.23.16",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.12",
+    "wrangler": "^4.177.0"
+  }
+}

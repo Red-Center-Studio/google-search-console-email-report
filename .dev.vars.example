@@ -1,0 +1,16 @@
+# Copy this file to .dev.vars and fill it in. .dev.vars is ignored by git: never commit it.
+
+# client_email and private_key from the service account's JSON key file. Keep the key on one line, with its \n as they are.
+GSC_SERVICE_ACCOUNT_EMAIL="search-report@your-project.iam.gserviceaccount.com"
+GSC_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\nYOUR_KEY\n-----END PRIVATE KEY-----\n"
+
+# A sender on a domain with Cloudflare Email Sending, or one verified in Brevo.
+DIGEST_FROM_EMAIL="reports@example.com"
+# One address, or several separated by commas.
+DIGEST_TO_EMAIL="you@example.com"
+
+# A long random string. It protects POST /run.
+ADMIN_SECRET="a-long-random-string"
+
+# Optional: with a Brevo API key the email goes through Brevo instead of Cloudflare.
+# BREVO_API_KEY="xkeysib-your-key"

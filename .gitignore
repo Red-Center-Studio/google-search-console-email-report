@@ -1,0 +1,10 @@
+node_modules/
+.wrangler/
+dist/
+.dev.vars
+.env
+*.log
+sample-email.html
+# Google service account keys
+*service-account*.json
+key*.json

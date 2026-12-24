@@ -1,0 +1,32 @@
+name = "search-console-email-report"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+# Every Monday at 07:17 UTC. Cloudflare numbers weekdays 1 (Sunday) to 7 (Saturday), so names such as MON are safer.
+[triggers]
+crons = ["17 7 * * MON"]
+
+[vars]
+# Properties to report, separated by commas: "example.com, https://www.example.org/".
+# Leave it empty to report every property the service account can read.
+SITES = ""
+# Extra brand names, separated by commas. The name in each domain already counts as one.
+BRAND_TERMS = ""
+# The name the email comes from.
+DIGEST_FROM_NAME = "Weekly search report"
+
+[observability]
+enabled = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "search-console-email-report"
+database_id = "REPLACE_WITH_YOUR_DATABASE_ID"
+migrations_dir = "migrations"
+
+# Cloudflare Email Sending, used while BREVO_API_KEY is not set.
+[[send_email]]
+name = "EMAIL"
+
+# Secrets go in .dev.vars (never committed), then to Cloudflare with `npm run secrets`. See .dev.vars.example.
