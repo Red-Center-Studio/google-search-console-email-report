@@ -37,7 +37,7 @@ export default {
     if (!(await isAuthorized(request, env.ADMIN_SECRET))) {
       return Response.json({ error: "Unauthorized" }, { status: 401, headers: { "www-authenticate": "Bearer" } });
     }
-    // Anything other than an explicit "false" is a dry run, so a typo never sends an email.
+    // When dryRun is given, anything other than an explicit "false" is a dry run, so a typo never sends an email.
     const flag = url.searchParams.get("dryRun");
     const dryRun = flag !== null && flag !== "false";
     try {
